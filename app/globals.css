@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* PinkBridge visual identity, taken from the approved emblem:
+   berry rose (ribbon), sage teal (leaves), rose gold (frame), warm ivory and ink neutrals.
+   Medical status colours (red, amber, emerald) and status greys (slate) are NOT part of
+   the brand palette and keep their meaning. */
+@theme {
+  /* Berry rose: buttons, links, active navigation. 700 is the ribbon's own colour. */
+  --color-brand-50: #fdf2f5;
+  --color-brand-100: #fbe4ea;
+  --color-brand-200: #f5c6d3;
+  --color-brand-300: #eb9db2;
+  --color-brand-400: #d8708d;
+  --color-brand-500: #b84468;
+  --color-brand-600: #9a2f53;
+  --color-brand-700: #822345;
+  --color-brand-800: #6a1d39;
+  --color-brand-900: #4f162b;
+  /* Sage teal: secondary accents, calm information. */
+  --color-accent-50: #f0f6f5;
+  --color-accent-100: #dcebe9;
+  --color-accent-200: #bcd8d5;
+  --color-accent-500: #679492;
+  --color-accent-600: #4d7774;
+  --color-accent-700: #3c5f5d;
+  /* Rose gold: thin decorative details only, never for text. */
+  --color-gold-100: #f6ebe4;
+  --color-gold-300: #d0a98e;
+  --color-gold-600: #a87670;
+  /* Ink: neutral text, borders and surfaces (slightly warm, deep-teal tinted). */
+  --color-ink-50: #f5f7f7;
+  --color-ink-100: #eceff0;
+  --color-ink-200: #dde3e5;
+  --color-ink-300: #c4cdd1;
+  --color-ink-400: #94a3aa;
+  --color-ink-500: #5b6e77;
+  --color-ink-600: #4a5f69;
+  --color-ink-700: #36494f;
+  --color-ink-800: #233940;
+  --color-ink-900: #13303d;
+  /* Warm ivory page background */
+  --color-ivory: #faf7f5;
+  /* Latin first, then fonts with good Arabic support on Windows, Android, iOS and macOS */
+  --font-sans: "Inter", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+html, body {
+  background: #faf7f5;
+  color: #13303d;
+}
+
+/* Safe area for installed PWA on phones with a notch */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* Arabic reads better with slightly more line height and no letter spacing */
+html[lang="ar"] body { line-height: 1.65; }
+html[lang="ar"] .tracking-wide { letter-spacing: 0; }
+
+/* Typed text follows its own direction (Arabic or English), whatever the page direction */
+input:not([type]), input[type="text"], input[type="search"], textarea { unicode-bidi: plaintext; }
+/* E-mail, phone, password and numbers are always left-to-right; in Arabic they stay aligned to the right */
+input[type="email"], input[type="tel"], input[type="password"], input[type="number"], input[type="time"], input[type="date"] { direction: ltr; }
+[dir="rtl"] input[type="email"], [dir="rtl"] input[type="tel"], [dir="rtl"] input[type="password"], [dir="rtl"] input[type="number"] { text-align: right; }

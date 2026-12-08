@@ -1,0 +1,12 @@
+"use client";
+// Registers the service worker so the app can be installed as a PWA.
+import { useEffect } from "react";
+
+export default function RegisterSW() {
+  useEffect(() => {
+    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(() => {});
+    }
+  }, []);
+  return null;
+}

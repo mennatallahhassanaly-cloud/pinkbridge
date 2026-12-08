@@ -1,0 +1,36 @@
+{
+  "name": "medtrack-ai-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "seed:demo": "node --env-file=.env.local scripts/seed-demo.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "staff:create": "node --env-file=.env.local scripts/create-staff.mjs",
+    "check:security": "node scripts/check-security.mjs",
+    "test:side-effects": "node --test tests/sideEffects.test.mjs",
+    "test:triage": "node --import ./tests/support/register.mjs --test tests/triage.test.mjs",
+    "check:prepush": "node scripts/check-prepush.mjs",
+    "test:followup": "node --import ./tests/support/register.mjs --test tests/followup.test.mjs",
+    "test:assistant": "node --import ./tests/support/register.mjs --test tests/assistant.test.mjs",
+    "eval:assistant": "node --import ./tests/support/register.mjs --env-file=.env.local scripts/eval-assistant.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "lucide-react": "^1.83.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3"
+  }
+}
